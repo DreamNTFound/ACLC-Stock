@@ -93,13 +93,29 @@ export default function Reservation() {
       setIsEditStatusOpen(false);
       setSelectedReservation(null);
 
-      Swal.fire({
-        icon: "success",
-        title: "Updated!",
-        text: "Reservation status has been updated.",
-        timer: 1500,
-        showConfirmButton: false,
-      });
+      if (
+        editStatus === "Ready for Pickup" &&
+        updatedReservation.emailSent === false
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Status Updated, Email Not Sent",
+          text: "The reservation is now marked as Ready for Pickup, but the email notification could not be sent. Please check the email configuration.",
+          confirmButtonText: "Got it",
+        });
+      } else {
+        Swal.fire({
+          icon: "success",
+          title: "Updated!",
+          text:
+            editStatus === "Ready for Pickup" &&
+            updatedReservation.emailSent === true
+              ? "Reservation is ready for pickup. The email notification was sent."
+              : "Reservation status has been updated.",
+          timer: 2000,
+          showConfirmButton: false,
+        });
+      }
     } catch (error) {
       console.error("Error updating reservation:", error);
 
