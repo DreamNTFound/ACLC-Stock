@@ -45,16 +45,6 @@ exports.loginUser = async (req, res) => {
       });
     }
 
-    // const user = await User.findOne({ usn: usn.trim() });
-
-    // if (!user) {
-    //   return res
-    //     .status(404)
-    //     .json({ success: false, message: "Invalid username or password" });
-    // }
-
-    // const isMatch = await user.matchPassword(password);
-
     const user = await User.findOne({ usn: usn.trim() });
 
     console.log("Login database:", mongoose.connection.name);
@@ -153,29 +143,3 @@ exports.getCurrentSession = async (req, res) => {
     });
   }
 };
-
-// exports.loginUser = async (req, res) => {
-//   const { usn, password } = req.body;
-
-//   const user = await User.findOne({ usn });
-//   if (!user) {
-//     return res.status(404).json({ success: false, message: "User not found" });
-//   }
-
-//   const isMatch = await bcrypt.compare(password, user.password);
-//   if (!isMatch) {
-//     return res
-//       .status(404)
-//       .json({ success: false, message: "Invalid Student ID or password" });
-//   }
-
-//   const payload = { id: user._id };
-//   const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1d" });
-
-//   res.json({
-//     token,
-//     usn: user.usn,
-//     role: user.role,
-//     userId: user._id,
-//   });
-// };

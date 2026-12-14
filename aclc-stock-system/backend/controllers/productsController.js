@@ -110,52 +110,6 @@ exports.restoreProduct = async (req, res) => {
   }
 };
 
-// exports.updateProduct = async (req, res) => {
-//   try {
-//     let updateData = { ...req.body };
-
-//     if (typeof updateData.item_sizes === "string") {
-//       updateData.item_sizes = JSON.parse(updateData.item_sizes);
-//     }
-//     let product = await Products.findOne({ _id: req.params.id });
-//     if (!product) {
-//       return res.status(404).json({ error: "Product not found" });
-//     }
-//     let existingImages = req.body.existing_images || [];
-//     if (!Array.isArray(existingImages)) {
-//       existingImages = [existingImages];
-//     }
-//     const uploadedImages = req.files?.map((file) => file.filename) || [];
-//     const imagesToRemove = product.item_images.filter(
-//       (img) => !existingImages.includes(img),
-//     );
-//     if (!existingImages.length && product.item_images.length > 0) {
-//       console.warn("⚠️ Prevented deleting all images (empty existingImages)");
-//     } else {
-//       for (const img of imagesToRemove) {
-//         const filePath = path.join(__dirname, "..", "uploads", img);
-//         try {
-//           await fs.unlink(filePath);
-//         } catch (error) {
-//           if (error.code !== "ENOENT") {
-//             console.error("Error deleting file:", error);
-//           }
-//         }
-//       }
-//     }
-//     updateData.item_images = [...existingImages, ...uploadedImages];
-
-//     product = await Products.findOneAndUpdate(
-//       { _id: req.params.id },
-//       updateData,
-//       { returnDocument: "after" },
-//     );
-//     res.json(product);
-//   } catch (error) {
-//     res.status(500).json({ error: error.message });
-//   }
-// };
-
 exports.updateProduct = async (req, res) => {
   try {
     const product = await Products.findById(req.params.id);

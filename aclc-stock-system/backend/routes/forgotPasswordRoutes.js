@@ -38,16 +38,3 @@ router.post("/forgot-password", forgotPasswordLimiter, forgotPassword);
 router.post("/reset-password", resetPasswordLimiter, resetPassword);
 
 module.exports = router;
-
-// const express = require("express");
-// const router = express.Router();
-
-// const {
-//   forgotPassword,
-//   resetPassword,
-// } = require("../controllers/forgotPasswordController");
-
-// router.post("/forgot-password", forgotPassword);
-// router.post("/reset-password", resetPassword);
-
-// module.exports = router;
